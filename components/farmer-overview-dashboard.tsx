@@ -334,13 +334,13 @@ export function FarmerOverviewDashboard({
         />
       </section>
 
-      {/* Band 2 — snapshot, trend, map, group insights */}
-      <section className="grid min-h-0 flex-none grid-cols-1 gap-3 @[720px]:grid-cols-2 @[860px]:grid-cols-[2.4fr_1.5fr_2.65fr_1.6fr]">
+      {/* Band 2 — map, snapshot, group insights (map gets the lion's share, matching the crop/livestock registries) */}
+      <section className="grid min-h-0 flex-none grid-cols-1 gap-3 @[720px]:grid-cols-2 @[860px]:grid-cols-[2.3fr_2fr_1.6fr]">
         <RegistryCard
           dense
           title="Farmers by Region"
           subtitle="Click a region to drill down"
-          className="flex min-h-[260px] flex-col overflow-hidden @[860px]:min-h-0"
+          className="flex min-h-[320px] flex-col overflow-hidden @[860px]:min-h-0"
           bodyClassName="relative min-h-0 flex-1"
         >
           <MapWhenVisible
@@ -361,59 +361,6 @@ export function FarmerOverviewDashboard({
             farmerData={farmersByRegion}
             geoJsonData={geoJsonData}
           />
-        </RegistryCard>
-
-        <RegistryCard
-          dense
-          title="Registration Trend"
-          subtitle="Farmers registered per month"
-          actions={farmerTrend.delta ? <DeltaChip delta={farmerTrend.delta} /> : undefined}
-          className="flex min-h-[220px] flex-col @[860px]:min-h-0"
-          bodyClassName="min-h-0 flex-1 px-1 pb-1 pt-1"
-        >
-          {trendData.length === 0 ? (
-            <EmptyPanel message="No registrations in range" className="px-3 pb-3" />
-          ) : (
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={trendData} margin={{ top: 6, right: 10, left: 0, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="overview-trend" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={BRIGHT.blueSoft} stopOpacity={0.38} />
-                    <stop offset="100%" stopColor={BRIGHT.blueSoft} stopOpacity={0.03} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid vertical={false} stroke={REGISTRY_COLORS.line2} />
-                <XAxis
-                  dataKey="period"
-                  tickLine={false}
-                  axisLine={false}
-                  interval="preserveStartEnd"
-                  minTickGap={28}
-                  tick={{ fontSize: 9.5, fill: REGISTRY_COLORS.muted }}
-                />
-                <YAxis
-                  tickLine={false}
-                  axisLine={false}
-                  width={34}
-                  tick={{ fontSize: 9.5, fill: REGISTRY_COLORS.muted }}
-                  tickFormatter={(value: number) => formatCompact(value)}
-                />
-                <Tooltip
-                  contentStyle={{ borderRadius: 10, border: `1px solid ${REGISTRY_COLORS.line}`, fontSize: 11 }}
-                  formatter={(value: any) => [`${formatFull(toNumber(value))} farmers`, "Registered"]}
-                />
-                <Area
-                  type="monotone"
-                  dataKey="farmers"
-                  stroke={BRIGHT.blue}
-                  strokeWidth={2}
-                  fill="url(#overview-trend)"
-                  dot={{ r: 1.8, fill: "#fff", stroke: BRIGHT.blue, strokeWidth: 1.4 }}
-                  activeDot={{ r: 3.5, fill: BRIGHT.blue, stroke: "#fff", strokeWidth: 1.6 }}
-                />
-              </AreaChart>
-            </ResponsiveContainer>
-          )}
         </RegistryCard>
 
         <RegistryCard
@@ -684,8 +631,61 @@ export function FarmerOverviewDashboard({
         </RegistryCard>
       </section>
 
-      {/* Band 4 — education, key indicators */}
-      <section className="grid min-h-0 flex-none grid-cols-1 gap-3 @[720px]:grid-cols-2 @[860px]:grid-cols-[1fr_1fr]">
+      {/* Band 4 — trend, education, key indicators */}
+      <section className="grid min-h-0 flex-none grid-cols-1 gap-3 @[720px]:grid-cols-2 @[860px]:grid-cols-[1.15fr_1fr_1fr]">
+        <RegistryCard
+          dense
+          title="Registration Trend"
+          subtitle="Farmers registered per month"
+          actions={farmerTrend.delta ? <DeltaChip delta={farmerTrend.delta} /> : undefined}
+          className="flex min-h-[180px] flex-col @[860px]:min-h-0"
+          bodyClassName="min-h-0 flex-1 px-1 pb-1 pt-1"
+        >
+          {trendData.length === 0 ? (
+            <EmptyPanel message="No registrations in range" className="px-3 pb-3" />
+          ) : (
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={trendData} margin={{ top: 6, right: 10, left: 0, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="overview-trend" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor={BRIGHT.blueSoft} stopOpacity={0.38} />
+                    <stop offset="100%" stopColor={BRIGHT.blueSoft} stopOpacity={0.03} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid vertical={false} stroke={REGISTRY_COLORS.line2} />
+                <XAxis
+                  dataKey="period"
+                  tickLine={false}
+                  axisLine={false}
+                  interval="preserveStartEnd"
+                  minTickGap={28}
+                  tick={{ fontSize: 9.5, fill: REGISTRY_COLORS.muted }}
+                />
+                <YAxis
+                  tickLine={false}
+                  axisLine={false}
+                  width={34}
+                  tick={{ fontSize: 9.5, fill: REGISTRY_COLORS.muted }}
+                  tickFormatter={(value: number) => formatCompact(value)}
+                />
+                <Tooltip
+                  contentStyle={{ borderRadius: 10, border: `1px solid ${REGISTRY_COLORS.line}`, fontSize: 11 }}
+                  formatter={(value: any) => [`${formatFull(toNumber(value))} farmers`, "Registered"]}
+                />
+                <Area
+                  type="monotone"
+                  dataKey="farmers"
+                  stroke={BRIGHT.blue}
+                  strokeWidth={2}
+                  fill="url(#overview-trend)"
+                  dot={{ r: 1.8, fill: "#fff", stroke: BRIGHT.blue, strokeWidth: 1.4 }}
+                  activeDot={{ r: 3.5, fill: BRIGHT.blue, stroke: "#fff", strokeWidth: 1.6 }}
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          )}
+        </RegistryCard>
+
         <RegistryCard
           dense
           title="Education Profile"
